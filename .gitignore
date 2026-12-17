@@ -1,0 +1,7 @@
+build/
+dist/
+signing/
+tests/.libs/
+tests/.build/
+*.iml
+.DS_Store
