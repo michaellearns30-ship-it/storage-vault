@@ -111,7 +111,8 @@ JAVA_HOME=/path/to/jdk17 bash tests/run-tests.sh
 
 - 182 core Java tests pass: path safety (good paths, escapes, control characters, limits), SHA-256 known vectors, base64 chunk split and join for several sizes, chunk message sizes under 4,000 bytes, reply chunks joining back to the full reply, chunk assembly in any order, duplicate parts, bad checksum, bad size, missing parts, bad part number.
 - Server tools tested locally (51 checks pass): the real `api/vault.js` handlers against a fake phone over a local ntfy-compatible relay. Covers tools/list (old tools kept, new tools added), existing vault tools, save/read small text, save/read large text, save image with data URL, read image as base64, stat, list, delete, delete refusal for folders, path escapes (`../`, `/etc/passwd`, `a/../../`, `//`, `/./`, backslash, colon, NUL), files over 1.9 MB, chunk fallback in both directions and the clear timeout message.
-- Real ntfy.sh test: see the release notes for the exact run.
+- Real ntfy.sh: the slim server suite passed 35 of 35 checks over real ntfy.sh topics (small text, image save, image read, stat, list, path rejection, delete, clear timeout, existing vault tools).
+- Live deployed vault: the Vercel `/api/vault` has all storage tools plus the existing tools, and a fake phone on the default topics passed info, save text, save image, read text, read image base64, list, stat with matching SHA-256, escape rejection and delete. `vault.html` stays 200 and has no storage topic name.
 - Not tested: a real phone. The app was compiled and signed here, but not installed on a phone. Android folder picker behavior on the OnePlus 12, battery behavior and the real listener must be checked on the phone.
 
 ## Privacy and limits
